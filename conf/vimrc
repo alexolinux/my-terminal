@@ -1,0 +1,53 @@
+" ==========================================
+" General
+" ==========================================
+syntax enable
+set encoding=utf-8
+set fileencoding=utf-8
+set nocompatible
+
+" ==========================================
+" Indentation
+" ==========================================
+set autoindent
+set smartindent
+set expandtab
+set tabstop=2
+set shiftwidth=2
+set softtabstop=2
+set shiftround
+
+" ==========================================
+" Interface
+" ==========================================
+set number
+set cursorline
+set showcmd
+set showmatch
+set ruler
+set laststatus=2
+set wildmenu
+set scrolloff=5
+
+" ==========================================
+" Search
+" ==========================================
+set hlsearch
+set incsearch
+set ignorecase
+set smartcase
+
+" ==========================================
+" Editing
+" ==========================================
+set backspace=indent,eol,start
+set clipboard=unnamedplus
+set undofile
+set hidden
+
+" ==========================================
+" Performance / Behavior
+" ==========================================
+set updatetime=300
+set timeoutlen=500
+
