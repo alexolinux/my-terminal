@@ -8,7 +8,7 @@ mux() {
       tmux new-session -d -s "$s" -t "$s" && created+=("$s")
       if [[ "$s" == "RASPBERRY" ]]; then
         tmux rename-window -t "$s:0" "blackberry"
-        tmux new-window -t "$s" -n "raspberry"
+        tmux new-window -t "$s" -n "blueberry"
       fi
     fi
   done
