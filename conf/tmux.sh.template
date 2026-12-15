@@ -1,0 +1,103 @@
+# HelpMux Setup
+
+# 1. Define the ZLE widget using the alias (or full command path)
+unalias helpmux 2>/dev/null
+
+helpmux(){
+  if zle; then zle -I; fi
+  python3 "$HOME/workspace/git/my-terminal/scripts/helpmux.py"
+  if zle; then zle redisplay; fi
+}
+
+# 2. Register the widget with ZLE
+zle -N helpmux
+
+# 3. Bind to Alt + h (^[h)
+bindkey '^[h' helpmux
+
+# TMUX Functions - tmux customization
+mux() {
+  local created=()
+  local existed=()
+  for s in RASPBERRY DEVOPS CLOUD CODER; do
+    if tmux has-session -t "$s" 2>/dev/null; then
+      existed+=("$s")
+    else
+      case "$s" in
+        RASPBERRY)
+          tmux new-session -d -s "$s" -n raspberry
+          tmux new-window -t "$s" -n blackberry
+          created+=("$s")
+          ;;
+        DEVOPS)
+          tmux new-session -d -s "$s" -n devops
+          tmux new-window -t "$s" -n sysadmin
+          created+=("$s")
+          ;;
+        CLOUD)
+          tmux new-session -d -s "$s" -n cloud
+          tmux new-window -t "$s" -n kubernetes
+          created+=("$s")
+          ;;
+        CODER)
+          tmux new-session -d -s "$s" -n coder
+          tmux new-window -t "$s" -n developer
+          created+=("$s")
+          ;;
+        *)
+          tmux new-session -d -s "$s" -t "$s" && created+=("$s")
+          ;;
+      esac
+    fi
+  done
+
+  (( ${#created[@]} )) && echo "✅ Created: ${created[*]}"
+  (( ${#existed[@]} )) && echo "ℹ️  Already running: ${existed[*]}"
+}
+
+mux-widget(){ BUFFER="mux"; zle accept-line }
+zle -N mux-widget
+bindkey '^[m' mux-widget          # Alt+m -> create all sessions
+
+adx-widget(){ BUFFER="tmux attach -t DEVOPS"; zle accept-line }
+zle -N adx-widget
+bindkey '^[d' adx-widget          # Alt+d -> attach DEVOPS
+
+arx-widget(){ BUFFER="tmux attach -t RASPBERRY"; zle accept-line }
+zle -N arx-widget
+bindkey '^[r' arx-widget          # Alt+r -> attach RASPBERRY
+
+clx-widget(){ BUFFER="tmux attach -t CLOUD"; zle accept-line }
+zle -N clx-widget
+bindkey '^[o' clx-widget          # Alt+o -> attach CLOUD
+
+acx-widget(){ BUFFER="tmux attach -t CODER"; zle accept-line }
+zle -N acx-widget
+bindkey '^[c' acx-widget          # Alt+c -> attach CODER
+
+mls(){
+  echo "── tmux sessions ──────────────────────"
+  if tmux list-sessions 2>/dev/null; then
+    :
+  else
+    echo "(no active sessions)"
+  fi
+
+  echo ""
+  echo "── keybindings ─────────────────────────"
+  echo "Alt+h  ->  helpmux"
+  echo "Alt+m  ->  mux   (create all: RASPBERRY, OCI, DEVOPS, CLOUD, CODER)"
+  echo "Alt+d  ->  adx   (attach DEVOPS)"
+  echo "Alt+r  ->  arx   (attach RASPBERRY)"
+  echo "Alt+o  ->  clx   (attach CLOUD)"
+  echo "Alt+c  ->  acx   (attach CODER)"
+}
+
+alias mlsa='tmux list-sessions | grep "attached"'
+alias adx='tmux attach -t DEVOPS'
+alias arx='tmux attach -t RASPBERRY'
+alias clx='tmux attach -t CLOUD'
+alias acx='tmux attach -t CODER'
+alias tkill='tmux kill-server'
+
+#-- END Tmux Customization ---------------------
